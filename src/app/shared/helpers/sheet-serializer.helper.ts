@@ -1,3 +1,4 @@
+import { TAG_INPUT } from '@constants/tag.constants';
 import type { ITrip } from '@interfaces/entities/trip.interface';
 import type { IShift } from '@interfaces/entities/shift.interface';
 import type { ITripSheetRow } from '@interfaces/sheets/trip-sheet-row.interface';
@@ -24,6 +25,8 @@ export class SheetSerializerHelper {
             distance: trip.distance === 0 ? null : trip.distance,
             startOdometer: trip.startOdometer === 0 ? null : trip.startOdometer,
             endOdometer: trip.endOdometer === 0 ? null : trip.endOdometer,
+            // Tags travel as comma-delimited text
+            tags: this.formatTags(trip.tags),
             // Calculated fields remain as-is (total, amountPerDistance, amountPerTime)
         } as ITripSheetRow;
     }
@@ -39,8 +42,85 @@ export class SheetSerializerHelper {
             tip: shift.tip === 0 ? null : shift.tip,
             bonus: shift.bonus === 0 ? null : shift.bonus,
             cash: shift.cash === 0 ? null : shift.cash,
+            // Tags travel as comma-delimited text
+            tags: this.formatTags(shift.tags),
             // Calculated fields remain as-is (total, totalPay, etc.)
         } as IShiftSheetRow;
+    }
+
+    /**
+     * Splits the sheet's comma-delimited tag text into the array the app works with.
+     * Trims whitespace and drops empties, so "rain, , surge," yields ['rain', 'surge'].
+     * RaptorSheets stores this column as opaque text and leaves the convention to us.
+     */
+    public static parseTags(value: unknown): string[] {
+        if (Array.isArray(value)) {
+            return this.sortTags(value.map(tag => String(tag).trim()).filter(tag => tag.length > 0));
+        }
+
+        if (typeof value !== 'string') {
+            return [];
+        }
+
+        return this.sortTags(value.split(',').map(tag => tag.trim()).filter(tag => tag.length > 0));
+    }
+
+    /**
+     * Tags on a record are a set, not a sequence - the order they were typed carries no meaning.
+     * Sorting them here, at the single point where the wire format is read and written, means the
+     * sheet cell, the trips table, the shift quick view and the edit dialog all agree without any
+     * of them sorting for themselves.
+     *
+     * Case-insensitive so "Rain" and "airport" order the way a reader expects rather than by code
+     * point, which would group every capitalised tag ahead of every lowercase one.
+     */
+    private static sortTags(tags: string[]): string[] {
+        return [...tags].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
+    }
+
+    /**
+     * Joins tags back into the sheet's comma-delimited text. Empty array yields an empty cell
+     * rather than a stray separator.
+     *
+     * A comma inside a tag is replaced with a space: the cell is read back by splitting on commas,
+     * so a tag that reached here with one (from any caller that bypassed the dialog) would come
+     * back as two different tags.
+     */
+    public static formatTags(tags: string[] | undefined | null): string {
+        if (!tags || tags.length === 0) {
+            return '';
+        }
+
+        return this.sortTags(tags
+            .map(tag => tag.split(TAG_INPUT.SEPARATOR).join(' ').replace(/\s+/g, ' ').trim())
+            .filter(tag => tag.length > 0)).join(`${TAG_INPUT.SEPARATOR} `);
+    }
+
+    /**
+     * Converts a trip as it arrives from the API into the app's shape. Only the tag column needs
+     * translating today; everything else already matches.
+     */
+    public static deserializeTrip(row: ITripSheetRow | ITrip): ITrip {
+        return {
+            ...row,
+            tags: this.parseTags((row as { tags?: unknown }).tags),
+        } as ITrip;
+    }
+
+    /** @see deserializeTrip */
+    public static deserializeShift(row: IShiftSheetRow | IShift): IShift {
+        return {
+            ...row,
+            tags: this.parseTags((row as { tags?: unknown }).tags),
+        } as IShift;
+    }
+
+    public static deserializeTrips(rows: (ITripSheetRow | ITrip)[]): ITrip[] {
+        return rows.map(row => this.deserializeTrip(row));
+    }
+
+    public static deserializeShifts(rows: (IShiftSheetRow | IShift)[]): IShift[] {
+        return rows.map(row => this.deserializeShift(row));
     }
 
     /**
