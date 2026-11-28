@@ -297,7 +297,7 @@ export class ShiftFormComponent implements OnInit, OnChanges {
           ? DateHelper.getDurationString(DateHelper.getDurationSeconds(formValue.start, formValue.finish))
           : '';
         this.shift.note = formValue.note || '';
-        this.shift.tags = formValue.tags ?? [];
+        this.shift.tags = formValue.tags ?? this.shift.tags ?? [];
         this.shift.action = ActionEnum.Update;
         this.shift.actionTime = Date.now();
         this.shift.saved = false;

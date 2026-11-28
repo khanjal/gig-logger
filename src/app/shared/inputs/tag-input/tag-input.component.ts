@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import { Component, Input, forwardRef, inject, signal } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { MatIconModule } from '@angular/material/icon';
 
 import { BaseRectButtonComponent } from '@components/base/base-rect-button/base-rect-button.component';
 import { TagsDialogComponent } from '@components/ui/tags-dialog/tags-dialog.component';
@@ -19,7 +18,7 @@ import type { ITagsDialog } from '@interfaces/ui/tags-dialog.interface';
 @Component({
   selector: 'app-tag-input',
   standalone: true,
-  imports: [CommonModule, MatIconModule, BaseRectButtonComponent],
+  imports: [CommonModule, BaseRectButtonComponent],
   templateUrl: './tag-input.component.html',
   styleUrl: './tag-input.component.scss',
   providers: [
