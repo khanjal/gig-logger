@@ -1,3 +1,4 @@
+import { TAG_INPUT } from '@constants/tag.constants';
 import type { ITrip } from '@interfaces/entities/trip.interface';
 import type { IShift } from '@interfaces/entities/shift.interface';
 import type { ITripSheetRow } from '@interfaces/sheets/trip-sheet-row.interface';
@@ -83,13 +84,19 @@ export class SheetSerializerHelper {
     /**
      * Joins tags back into the sheet's comma-delimited text. Empty array yields an empty cell
      * rather than a stray separator.
+     *
+     * A comma inside a tag is replaced with a space: the cell is read back by splitting on commas,
+     * so a tag that reached here with one (from any caller that bypassed the dialog) would come
+     * back as two different tags.
      */
     public static formatTags(tags: string[] | undefined | null): string {
         if (!tags || tags.length === 0) {
             return '';
         }
 
-        return this.sortTags(tags.map(tag => tag.trim()).filter(tag => tag.length > 0)).join(', ');
+        return this.sortTags(tags
+            .map(tag => tag.split(TAG_INPUT.SEPARATOR).join(' ').replace(/\s+/g, ' ').trim())
+            .filter(tag => tag.length > 0)).join(`${TAG_INPUT.SEPARATOR} `);
     }
 
     /**

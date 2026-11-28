@@ -90,7 +90,7 @@ export class TagsDialogComponent {
   private commit(raw: string | null | undefined): boolean {
     // Strip commas rather than splitting on them: the user is not being asked to think in
     // commas, and a tag containing one would break the sheet's delimited storage.
-    const value = (raw ?? '').replace(TAG_INPUT.SEPARATOR, ' ').trim().replace(/\s+/g, ' ');
+    const value = (raw ?? '').split(TAG_INPUT.SEPARATOR).join(' ').trim().replace(/\s+/g, ' ');
 
     if (value.length === 0) {
       return false;

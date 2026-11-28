@@ -105,6 +105,14 @@ describe('SheetSerializerHelper - Tags', () => {
       expect(SheetSerializerHelper.formatTags(undefined)).toBe('');
       expect(SheetSerializerHelper.formatTags(null)).toBe('');
     });
+
+    it('never writes a comma inside a tag', () => {
+      // The cell is split on commas when read back, so a tag carrying one would return as two.
+      const cell = SheetSerializerHelper.formatTags(['wet,roads', 'a, b,c']);
+
+      expect(cell).toBe('a b c, wet roads');
+      expect(SheetSerializerHelper.parseTags(cell)).toEqual(['a b c', 'wet roads']);
+    });
   });
 
   describe('ordering', () => {

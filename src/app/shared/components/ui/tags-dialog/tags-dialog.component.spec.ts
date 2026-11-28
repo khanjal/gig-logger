@@ -65,6 +65,14 @@ describe('TagsDialogComponent', () => {
     expect(component.tags()).toEqual(['rain surge']);
   });
 
+  it('strips every comma, not just the first', async () => {
+    // A pasted list must not leave a comma behind: on the next load the cell is split on commas,
+    // so 'a b,c' would come back as two different tags.
+    await component.add('airport,rain,surge');
+
+    expect(component.tags()).toEqual(['airport rain surge']);
+  });
+
   it('collapses whitespace and ignores an empty entry', async () => {
     await component.add('  wet   roads  ');
     await component.add('   ');
