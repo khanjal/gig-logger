@@ -487,6 +487,7 @@ export class DataSyncModalComponent implements OnInit, OnDestroy {
             return;
         }
 
+        this.closeResult = false; // A new run earns its own result.
         this.syncState.update(s => ({ ...s, forceLoad: true, isAutoClose: true, canContinue: false }));
         this.startTimer(this.currentTime());
         await this.loadData(this.data);
@@ -494,6 +495,7 @@ export class DataSyncModalComponent implements OnInit, OnDestroy {
     }
 
     public async retryLoad() {
+        this.closeResult = false; // A new run earns its own result.
         await this.warmup(this.currentTime());
         await this.getData();
     }
