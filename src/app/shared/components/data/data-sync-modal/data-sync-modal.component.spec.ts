@@ -314,6 +314,29 @@ describe('DataSyncModalComponent', () => {
     expect(component.terminalMessages().some(m => m.type === 'error')).toBeTrue();
   });
 
+  it('load flow should not append secondary sheets after loadSpreadsheetData rejects', async () => {
+    TestBed.overrideProvider(MAT_DIALOG_DATA, { useValue: 'load' });
+
+    const defaultSheet: ISpreadsheet = { id: 'sheet-1', name: 'Default', default: 'true', size: 0 };
+    const secondarySheet: ISpreadsheet = { id: 'sheet-2', name: 'Second', default: 'false', size: 0 };
+    sheetSpy.getDefaultSheet.and.resolveTo(defaultSheet);
+    sheetSpy.warmUpLambda.and.resolveTo({});
+    sheetSpy.getSpreadsheetData.and.resolveTo({
+      properties: { id: 'sheet-1', name: 'Default' },
+      messages: []
+    } as unknown as ISheet);
+    sheetSpy.getSpreadsheets.and.resolveTo([defaultSheet, secondarySheet]);
+    sheetSpy.loadSpreadsheetData.and.rejectWith(new Error('loadData failed'));
+
+    fixture = TestBed.createComponent(DataSyncModalComponent);
+    component = fixture.componentInstance;
+
+    await component.ngOnInit();
+
+    expect(sheetSpy.appendSpreadsheetData).not.toHaveBeenCalled();
+    expect(component.terminalMessages().some(m => m.text.includes('APPENDED'))).toBeFalse();
+  });
+
   it('load flow should render logger error messages with error styling, not info', async () => {
     TestBed.overrideProvider(MAT_DIALOG_DATA, { useValue: 'load' });
 
@@ -428,6 +451,23 @@ describe('DataSyncModalComponent', () => {
       expect(component.countdownSeconds()).toBeNull();
       expect(dialogRefSpy.close).not.toHaveBeenCalled();
       expect(component.terminalMessages().some(m => m.text.includes('Auto-close cancelled'))).toBeTrue();
+    });
+
+    it('Close after keepOpen still reports the run as successful', async () => {
+      // The opener reloads and shows "saved" only on `true`. Reading the messages of a run
+      // that succeeded must not make it look cancelled.
+      const ticks = new Subject<number>();
+      timerSpy.countdown.and.returnValue(ticks.asObservable());
+
+      const run = runCleanSync();
+      await Promise.resolve();
+      ticks.next(4);
+
+      component.keepOpen();
+      await run;
+      component.cancelSync();
+
+      expect(dialogRefSpy.close).toHaveBeenCalledOnceWith(true);
     });
   });
 });

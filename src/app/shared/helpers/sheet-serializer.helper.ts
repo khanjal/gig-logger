@@ -73,9 +73,6 @@ export class SheetSerializerHelper {
      *
      * Case-insensitive so "Rain" and "airport" order the way a reader expects rather than by code
      * point, which would group every capitalised tag ahead of every lowercase one.
-     *
-     * Note this is deliberately NOT applied to autocomplete suggestions: those are ranked by how
-     * often a tag has been used, and alphabetising them would discard that ranking.
      */
     private static sortTags(tags: string[]): string[] {
         return [...tags].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));

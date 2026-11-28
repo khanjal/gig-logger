@@ -90,6 +90,11 @@ export class DataSyncModalComponent implements OnInit, OnDestroy {
     private countdownResolve: (() => void) | null = null;
     public countdownSeconds = signal<number | null>(null);
 
+    // What the Close button reports to the opener. A countdown only ever starts for a run
+    // that was about to close with `true`, so keeping the modal open must not turn that
+    // into `false` - the opener skips its reload and "saved" message on `false`.
+    private closeResult = false;
+
     // Sync state management
     protected syncState = signal<SyncState>({
         isAutoClose: true,
@@ -344,7 +349,12 @@ export class DataSyncModalComponent implements OnInit, OnDestroy {
             this.appendToTerminal(message.message, message.level.toLowerCase() as MessageType);
         });
 
-        await this.loadData(data);
+        // A load that threw has already been reported as a failure; appending the secondary
+        // sheets on top of it would print progress after the error and mix data into a
+        // store the primary sheet never reached.
+        if (!(await this.loadData(data))) {
+            return;
+        }
 
         const secondarySpreadsheets = (await this._sheetService.getSpreadsheets())
             .filter(x => x.default !== "true");
@@ -364,7 +374,8 @@ export class DataSyncModalComponent implements OnInit, OnDestroy {
         }
     }
 
-    private async loadData(data: ISheet) {
+    /** Resolves false only when the load itself threw; every other path resolves true. */
+    private async loadData(data: ISheet): Promise<boolean> {
         this.time = this.currentTime();
         this.appendToTerminal("Loading sheet data...");
 
@@ -373,7 +384,7 @@ export class DataSyncModalComponent implements OnInit, OnDestroy {
             this.syncState.update(s => ({ ...s, canContinue: true }));
             this.data = data;
             this.processFailure("ERROR");
-            return;
+            return true;
         }
 
         // Subscribe to logger messages during load
@@ -387,13 +398,14 @@ export class DataSyncModalComponent implements OnInit, OnDestroy {
         } catch {
             logSubscription.unsubscribe();
             this.processFailure('ERROR');
-            return;
+            return false;
         }
 
         // Unsubscribe after load completes
         logSubscription.unsubscribe();
 
         this.appendToLastMessage(`LOADED (${this.currentTime() - this.time}s)`);
+        return true;
     }
 
     private appendToTerminal(text: string, type: MessageType = 'info') {
@@ -466,7 +478,7 @@ export class DataSyncModalComponent implements OnInit, OnDestroy {
     }
 
     public cancelSync() {
-        this.dialogRef.close(false);
+        this.dialogRef.close(this.closeResult);
     }
 
     public async continueLoad() {
@@ -538,6 +550,7 @@ export class DataSyncModalComponent implements OnInit, OnDestroy {
     public keepOpen() {
         this.stopCountdown();
         this.stopTimer();
+        this.closeResult = true;
         this.syncState.update(s => ({ ...s, isAutoClose: false }));
         this.appendToTerminal('Auto-close cancelled - close when you are done reviewing');
     }
