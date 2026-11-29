@@ -1,5 +1,5 @@
 import type { AfterViewInit, OnChanges, OnDestroy, SimpleChanges} from '@angular/core';
-import { Component, EventEmitter, Input, Output, ElementRef, Renderer2, inject } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ElementRef, Renderer2, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIcon } from '@angular/material/icon';
 import type { ButtonVariant, ButtonSize, FabStyle } from '@interfaces/ui/button.interface';
@@ -11,6 +11,7 @@ export type { ButtonVariant, ButtonSize, FabStyle };
   standalone: true,
   imports: [CommonModule, MatIcon],
   templateUrl: './base-button.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './base-button.component.scss'
 })
 /**

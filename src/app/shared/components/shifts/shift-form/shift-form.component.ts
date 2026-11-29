@@ -1,5 +1,5 @@
 import type { OnChanges, OnInit, SimpleChanges } from '@angular/core';
-import { afterNextRender, Component, EventEmitter, inject, Injector, Input, Output, runInInjectionContext } from '@angular/core';
+import { afterNextRender, Component, EventEmitter, inject, Injector, Input, Output, runInInjectionContext, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, Validators, ReactiveFormsModule, FormsModule } from '@angular/forms';
 import type { IShift } from '@interfaces/entities/shift.interface';
 import { CommonModule } from '@angular/common';
@@ -34,6 +34,7 @@ interface ITripTotalsViewModel {
   templateUrl: './shift-form.component.html',
   styleUrls: ['./shift-form.component.scss'],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule, ReactiveFormsModule, FormsModule,
     BaseDatepickerComponent, TimeInputComponent,

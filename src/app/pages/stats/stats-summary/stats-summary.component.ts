@@ -1,5 +1,5 @@
 import type { OnChanges, OnInit, SimpleChanges} from '@angular/core';
-import { Component, Input, DestroyRef, signal, inject } from '@angular/core';
+import { Component, Input, DestroyRef, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
@@ -28,6 +28,7 @@ interface ISummaryCard {
   templateUrl: './stats-summary.component.html',
   styleUrls: ['./stats-summary.component.scss'],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule, MatButtonModule, MatIconModule, MatDialogModule, MatTooltipModule]
 })
 export class StatsSummaryComponent implements OnChanges, OnInit {

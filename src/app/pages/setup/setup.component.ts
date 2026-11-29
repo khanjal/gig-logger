@@ -1,6 +1,6 @@
 // Angular Core
 import type { OnInit} from '@angular/core';
-import { Component, signal, ViewChild, inject } from '@angular/core';
+import { Component, signal, ViewChild, inject, ChangeDetectionStrategy } from '@angular/core';
 
 // Angular Material
 import { MatDialog } from '@angular/material/dialog';
@@ -45,6 +45,7 @@ import { createAsyncOperationState } from '@helpers/async-operation-state.helper
     templateUrl: './setup.component.html',
     styleUrls: ['./setup.component.scss'],
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
     MatIcon,
     LoginComponent,

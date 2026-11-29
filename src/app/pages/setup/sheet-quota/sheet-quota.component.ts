@@ -1,11 +1,12 @@
 import type { OnInit} from '@angular/core';
-import { Component, signal, inject } from '@angular/core';
+import { Component, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 import { NumberHelper } from '@helpers/number.helper';
 import { LoggerService } from '@services/logger.service';
 
 @Component({
     selector: 'app-sheet-quota',
     templateUrl: './sheet-quota.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true
 })
 export class SheetQuotaComponent implements OnInit {

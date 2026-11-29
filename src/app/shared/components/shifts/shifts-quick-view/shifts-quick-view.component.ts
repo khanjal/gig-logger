@@ -1,5 +1,5 @@
 import type { OnInit} from '@angular/core';
-import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, Output, inject, ChangeDetectionStrategy } from '@angular/core';
 import { NgClass, DecimalPipe, CurrencyPipe, DatePipe, CommonModule } from '@angular/common';
 import { MatIcon } from '@angular/material/icon';
 import { MatDialog } from '@angular/material/dialog';
@@ -22,6 +22,7 @@ import { BaseRectButtonComponent } from '@components/base';
     templateUrl: './shifts-quick-view.component.html',
     styleUrl: './shifts-quick-view.component.scss',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         MatIcon,
         NgClass,

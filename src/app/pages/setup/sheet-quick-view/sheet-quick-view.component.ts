@@ -1,5 +1,5 @@
 import type { OnInit } from '@angular/core';
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { NumberHelper } from '@helpers/number.helper';
 import type { ISpreadsheet } from '@interfaces/sheets/spreadsheet.interface';
 import { MatCard, MatCardHeader, MatCardContent } from '@angular/material/card';
@@ -12,6 +12,7 @@ import { SheetSourceLabelPipe } from '@pipes/sheet-source-label.pipe';
     templateUrl: './sheet-quick-view.component.html',
     styleUrls: ['./sheet-quick-view.component.scss'],
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatCard, MatCardHeader, MatIcon, MatCardContent, TruncatePipe, SheetSourceLabelPipe]
 })
 export class SheetQuickViewComponent implements OnInit {

@@ -1,5 +1,5 @@
 import type { OnInit, OnDestroy} from '@angular/core';
-import { Component, Input, signal, computed, inject } from '@angular/core';
+import { Component, Input, signal, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -40,6 +40,7 @@ type PendingSection = 'trips' | 'shifts' | 'expenses';
     BaseIconButtonComponent
   ],
   templateUrl: './sync-status-indicator.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./sync-status-indicator.component.scss']
 })
 

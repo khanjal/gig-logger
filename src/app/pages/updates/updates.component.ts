@@ -1,5 +1,5 @@
 import type { OnInit} from '@angular/core';
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { UpdatesService } from '@services/updates.service';
 
@@ -13,6 +13,7 @@ import { MatIconModule } from '@angular/material/icon';
   standalone: true,
   imports: [MatCardModule, MatDividerModule, MatIconModule],
   templateUrl: './updates.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './updates.component.scss'
 })
 export class UpdatesComponent implements OnInit {

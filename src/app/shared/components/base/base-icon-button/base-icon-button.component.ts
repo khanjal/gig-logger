@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BaseButtonComponent } from '@components/base/base-button/base-button.component';
 
@@ -6,6 +6,7 @@ import { BaseButtonComponent } from '@components/base/base-button/base-button.co
   selector: 'app-base-icon-button',
   standalone: true,
   imports: [CommonModule, BaseButtonComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './base-icon-button.component.html'
 })
 export class BaseIconButtonComponent {

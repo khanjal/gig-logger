@@ -1,10 +1,11 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { BaseButtonComponent } from '@components/base/base-button/base-button.component';
 
 @Component({
   selector: 'app-base-field-button',
   standalone: true,
   imports: [BaseButtonComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './base-field-button.component.html'
 })
 export class BaseFieldButtonComponent {

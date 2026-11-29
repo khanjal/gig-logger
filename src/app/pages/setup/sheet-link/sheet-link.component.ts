@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Output, inject, ChangeDetectionStrategy } from '@angular/core';
 import { SheetCreateComponent } from './sheet-create/sheet-create.component';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -20,6 +20,7 @@ import { createAsyncOperationState } from '@helpers/async-operation-state.helper
     BaseRectButtonComponent
 ],
   templateUrl: './sheet-link.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './sheet-link.component.scss'
 })
 export class SheetLinkComponent {

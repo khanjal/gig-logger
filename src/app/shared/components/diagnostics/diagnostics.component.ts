@@ -1,4 +1,4 @@
-import { Component, signal, inject } from '@angular/core';
+import { Component, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
 import { ShiftService } from '@services/sheets/shift.service';
@@ -49,6 +49,7 @@ interface DiagnosticItem {
   standalone: true,
   imports: [MatListModule, MatIconModule, BaseRectButtonComponent],
   templateUrl: './diagnostics.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './diagnostics.component.scss'
 })
 export class DiagnosticsComponent {

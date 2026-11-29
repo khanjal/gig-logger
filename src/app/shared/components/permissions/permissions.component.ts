@@ -1,5 +1,5 @@
 import type { OnInit} from '@angular/core';
-import { Component, signal, inject } from '@angular/core';
+import { Component, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatDividerModule } from '@angular/material/divider';
 import { LoggerService } from '@services/logger.service';
 import { PermissionService } from '@services/permission.service';
@@ -22,6 +22,7 @@ interface PermissionStatus {
   templateUrl: './permissions.component.html',
   styleUrls: ['./permissions.component.scss'],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [BaseCardComponent, BaseRectButtonComponent, MatIcon, MatDividerModule]
 })
 export class PermissionsComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import type { IConfirmDialog } from '@interfaces/ui/confirm-dialog.interface';
 import { BaseRectButtonComponent } from '@components/base/base-rect-button/base-rect-button.component';
@@ -8,6 +8,7 @@ import { BaseRectButtonComponent } from '@components/base/base-rect-button/base-
     templateUrl: './confirm-dialog.component.html',
     styleUrls: ['./confirm-dialog.component.scss'],
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [BaseRectButtonComponent]
 })
 export class ConfirmDialogComponent {

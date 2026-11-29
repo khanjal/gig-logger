@@ -1,5 +1,5 @@
 import type { OnInit, OnDestroy} from '@angular/core';
-import { Component, signal, inject } from '@angular/core';
+import { Component, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Subject, takeUntil } from 'rxjs';
 import { getCurrentUserId } from '@utils/user-id.util';
@@ -24,6 +24,7 @@ import { SESSION_CONSTANTS } from '@constants/session.constants';
     MatChip
   ],
   templateUrl: './auth-status.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './auth-status.component.scss'
 })
 

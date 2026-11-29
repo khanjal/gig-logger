@@ -1,5 +1,5 @@
 import type { OnInit} from '@angular/core';
-import { Component, signal, inject } from '@angular/core';
+import { Component, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -29,6 +29,7 @@ import { BaseRectButtonComponent } from '@components/base/base-rect-button/base-
     BaseRectButtonComponent
 ],
   templateUrl: './sheet-list.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './sheet-list.component.scss'
 })
 export class SheetListComponent implements OnInit {

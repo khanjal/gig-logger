@@ -1,5 +1,5 @@
 import type { OnInit} from '@angular/core';
-import { Component, effect, signal, computed, inject } from '@angular/core';
+import { Component, effect, signal, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatListModule } from '@angular/material/list';
@@ -42,6 +42,7 @@ const SECTION_LABELS: Record<PendingSectionKey, string> = {
   standalone: true,
   imports: [MatExpansionModule, MatListModule, MatButtonModule, MatIconModule, RouterModule, TripsQuickViewComponent, ShiftsQuickViewComponent, ExpensesQuickViewComponent, BaseRectButtonComponent],
   templateUrl: './pending-changes.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./pending-changes.component.scss']
 })
 export class PendingChangesComponent implements OnInit {

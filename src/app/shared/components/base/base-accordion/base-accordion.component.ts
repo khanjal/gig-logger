@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-base-accordion',
@@ -9,6 +9,7 @@ import { Component } from '@angular/core';
       <ng-content></ng-content>
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./base-accordion.component.scss']
 })
 export class BaseAccordionComponent {

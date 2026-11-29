@@ -1,6 +1,6 @@
 // Imports
 import type { OnInit} from '@angular/core';
-import { Component, DestroyRef, inject, signal, ViewEncapsulation } from '@angular/core';
+import { Component, DestroyRef, inject, signal, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { ChartOptions, ChartData} from 'chart.js';
 import { Chart, registerables } from 'chart.js';
@@ -40,6 +40,7 @@ function getAggregationType(start: Date, end: Date): 'day' | 'week' | 'month' | 
   providers: [ShiftService],
   templateUrl: './metrics.component.html',
   styleUrls: ['./metrics.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None
 })
 export class MetricsComponent implements OnInit {

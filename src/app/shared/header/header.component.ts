@@ -1,5 +1,5 @@
 import type { OnInit, OnDestroy} from '@angular/core';
-import { Component, Output, EventEmitter, Input, signal, inject } from '@angular/core';
+import { Component, Output, EventEmitter, Input, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonService } from '@services/common.service';
 import { SpreadsheetService } from '@services/spreadsheet.service';
 import { AuthGoogleService } from '@services/auth-google.service';
@@ -22,6 +22,7 @@ import { SyncStatusIndicatorComponent } from '@components/sync/sync-status-indic
     templateUrl: './header.component.html',
     styleUrls: ['./header.component.scss'],
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
     MatToolbar,
     RouterLink,
