@@ -3,7 +3,7 @@ import { Component, EventEmitter, Output, signal, inject } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import type { ISpreadsheet } from '@interfaces/sheets/spreadsheet.interface';
 import { SpreadsheetService } from '@services/spreadsheet.service';
-import { environment } from "src/environments/environment";
+import { environment } from '../../../../environments/environment';
 import { BaseRectButtonComponent } from '@components/base/base-rect-button/base-rect-button.component';
 import { BaseInputComponent } from '@components/base/base-input/base-input.component';
 
