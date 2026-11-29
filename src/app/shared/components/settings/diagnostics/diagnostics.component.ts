@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
@@ -50,6 +50,7 @@ interface DiagnosticItem {
   standalone: true,
   imports: [MatCardModule, MatListModule, MatIconModule, BaseRectButtonComponent],
   templateUrl: './diagnostics.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './diagnostics.component.scss'
 })
 export class DiagnosticsComponent {

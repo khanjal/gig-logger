@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { BaseFabButtonComponent } from '@components/base';
@@ -13,6 +13,7 @@ export type { ITripsModalData };
   templateUrl: './trips-modal.component.html',
   styleUrls: ['./trips-modal.component.scss'],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [MatIconModule, BaseFabButtonComponent, TripsQuickViewComponent]
 })
 export class TripsModalComponent {

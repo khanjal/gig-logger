@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, Output, inject, ChangeDetectionStrategy } from '@angular/core';
 import { NgClass, CurrencyPipe, DatePipe } from '@angular/common';
 import { MatIcon } from '@angular/material/icon';
 import { MatDialog } from '@angular/material/dialog';
@@ -17,6 +17,7 @@ import { BaseRectButtonComponent } from '@components/base';
   standalone: true,
   templateUrl: './expenses-quick-view.component.html',
   styleUrl: './expenses-quick-view.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [MatIcon, NgClass, CurrencyPipe, DatePipe, BaseRectButtonComponent]
 })
 export class ExpensesQuickViewComponent {

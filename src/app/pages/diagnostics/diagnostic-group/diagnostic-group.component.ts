@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatButtonModule } from '@angular/material/button';
@@ -12,6 +12,7 @@ import { BaseFabButtonComponent } from '@components/base';
   standalone: true,
   imports: [FormsModule, MatRadioModule, MatButtonModule, MatIconModule, MatTooltipModule, BaseFabButtonComponent],
   templateUrl: './diagnostic-group.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './diagnostic-group.component.scss'
 })
 export class DiagnosticGroupComponent {

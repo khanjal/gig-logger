@@ -1,7 +1,7 @@
 // Angular core imports
 import { CommonModule } from '@angular/common';
 import type { ElementRef, OnDestroy, OnInit, OnChanges} from '@angular/core';
-import { Component, EventEmitter, forwardRef, Input, Output, ViewChild, signal, inject } from '@angular/core';
+import { Component, EventEmitter, forwardRef, Input, Output, ViewChild, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, NG_VALUE_ACCESSOR, ReactiveFormsModule, Validators } from '@angular/forms';
 
 // Angular Material imports
@@ -65,6 +65,7 @@ import { createSearchItem, isRateLimitError, isGoogleResult, isValidSearchType }
   imports: [CommonModule, FocusScrollDirective, MatFormFieldModule, MatIconModule, MatInputModule, MatAutocompleteModule, ReactiveFormsModule, ScrollingModule, MatMenuModule, MatProgressSpinnerModule, ShortAddressPipe, MatDialogModule, BaseFieldButtonComponent],
   templateUrl: './search-input.component.html',
   styleUrl: './search-input.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,

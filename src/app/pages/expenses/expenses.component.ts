@@ -1,7 +1,7 @@
 import { GroupByMonthPipe } from '@pipes/group-by-month.pipe';
 import { OrderByPipe } from '@pipes/order-by-date-asc.pipe';
 import type { OnInit} from '@angular/core';
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { FormGroup} from '@angular/forms';
 import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
@@ -58,6 +58,7 @@ import type { IExpenseFormValue } from '@interfaces/ui/expense-form-value.interf
   ],
   templateUrl: './expenses.component.html',
   styleUrls: ['./expenses.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [CurrencyPipe, DatePipe]
 })
 

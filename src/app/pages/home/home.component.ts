@@ -1,5 +1,5 @@
 import type { OnInit} from '@angular/core';
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatIcon } from '@angular/material/icon';
 import { LoggerService } from '@services/logger.service';
@@ -16,6 +16,7 @@ import { BaseRectButtonComponent } from '@components/base';
     templateUrl: './home.component.html',
     styleUrls: ['./home.component.scss'],
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatIcon, BaseRectButtonComponent]
 })
 export class HomeComponent implements OnInit {

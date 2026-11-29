@@ -56,6 +56,9 @@ module.exports = defineConfig([
           style: "camelCase",
         },
       ],
+      // Angular 22 defaults components to OnPush; the ng update migration pinned the existing
+      // components to Eager to keep v21 behavior. Re-enable once they are migrated to OnPush.
+      "@angular-eslint/prefer-on-push-component-change-detection": "off",
       "@angular-eslint/component-selector": [
         "error",
         {

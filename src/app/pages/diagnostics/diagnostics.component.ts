@@ -1,5 +1,5 @@
 import type { OnInit} from '@angular/core';
-import { Component, signal, inject } from '@angular/core';
+import { Component, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatListModule } from '@angular/material/list';
@@ -46,6 +46,7 @@ import { DiagnosticItemComponent } from './diagnostic-item/diagnostic-item.compo
   standalone: true,
   imports: [CommonModule, MatCardModule, MatListModule, MatIconModule, BaseRectButtonComponent, BaseFabButtonComponent, MatExpansionModule, MatRadioModule, MatFormFieldModule, MatSelectModule, MatTooltipModule, MatProgressSpinnerModule, FormsModule, BackToTopComponent, DiagnosticGroupComponent, DiagnosticItemComponent],
   templateUrl: './diagnostics.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './diagnostics.component.scss'
 })
 

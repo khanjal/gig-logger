@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import type { ComponentFixture} from '@angular/core/testing';
 import { TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule, FormBuilder, Validators, FormGroupDirective } from '@angular/forms';
@@ -9,6 +9,7 @@ import { BaseInputComponent } from './base-input.component';
 @Component({
   standalone: true,
   imports: [ReactiveFormsModule, BaseInputComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <form [formGroup]="form" (ngSubmit)="onSubmit()">
       <app-base-input formControlName="name" label="Name"></app-base-input>
@@ -27,6 +28,7 @@ class HostComponent {
 @Component({
   standalone: true,
   imports: [ReactiveFormsModule, BaseInputComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <form [formGroup]="form">
       <app-base-input formControlName="amount" label="Amount" type="number"></app-base-input>

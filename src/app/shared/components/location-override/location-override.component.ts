@@ -1,5 +1,5 @@
 import type { ElementRef, OnInit} from '@angular/core';
-import { Component, ViewChild, signal, inject } from '@angular/core';
+import { Component, ViewChild, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatFormField, MatLabel, MatHint } from '@angular/material/form-field';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
@@ -32,6 +32,7 @@ import { BaseCardComponent, BaseInputComponent, BaseFabButtonComponent, BaseRect
     MatOptgroup
 ],
   templateUrl: './location-override.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './location-override.component.scss'
 })
 export class LocationOverrideComponent implements OnInit {

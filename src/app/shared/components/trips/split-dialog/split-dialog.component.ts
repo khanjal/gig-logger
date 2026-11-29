@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
 import { MatRadioModule } from '@angular/material/radio';
 import { FormsModule } from '@angular/forms';
@@ -9,6 +9,7 @@ import { BaseRectButtonComponent } from '@components/base/base-rect-button/base-
   standalone: true,
   imports: [MatRadioModule, FormsModule, BaseRectButtonComponent],
   templateUrl: './split-dialog.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './split-dialog.component.scss'
 })
 export class SplitDialogComponent {

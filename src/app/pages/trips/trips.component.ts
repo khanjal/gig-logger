@@ -1,5 +1,5 @@
 import type { OnDestroy, OnInit} from '@angular/core';
-import { Component, ViewChild, signal, computed, inject } from '@angular/core';
+import { Component, ViewChild, signal, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ViewportScroller } from '@angular/common';
 
 // Angular Material + Router
@@ -56,6 +56,7 @@ import type { ITrip } from '@interfaces/entities/trip.interface';
     templateUrl: './trips.component.html',
     styleUrls: ['./trips.component.scss'],
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [CurrentAverageComponent, TripFormComponent, MatIcon, MatSlideToggle, TripsQuickViewComponent, TripsTableGroupComponent, TruncatePipe, BackToTopComponent, MatDialogModule, BaseRectButtonComponent]
 })
 

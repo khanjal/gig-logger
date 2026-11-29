@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
-import { environment } from 'src/environments/environment';
+import { environment } from '../../../environments/environment';
 import { LoggerService } from './logger.service';
 import { MockLocationService } from './mock-location.service';
 import { getCurrentUserId } from '@utils/user-id.util';

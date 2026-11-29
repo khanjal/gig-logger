@@ -1,4 +1,4 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import type { ControlValueAccessor} from '@angular/forms';
 import { FormsModule, ReactiveFormsModule, NgControl, FormGroupDirective } from '@angular/forms';
 import { MatFormField, MatLabel, MatHint, MatError, MatPrefix, MatSuffix } from '@angular/material/form-field';
@@ -12,6 +12,7 @@ import { firstErrorMessage, controlHasError } from './base-input.helpers';
   standalone: true,
   imports: [FormsModule, ReactiveFormsModule, MatFormField, MatLabel, MatHint, MatError, MatPrefix, MatSuffix, MatInput, MatIcon, BaseFieldButtonComponent],
   templateUrl: './base-input.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './base-input.component.scss'
 })
 export class BaseInputComponent implements ControlValueAccessor {

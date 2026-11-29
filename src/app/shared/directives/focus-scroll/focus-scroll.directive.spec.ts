@@ -1,5 +1,5 @@
 import type { DebugElement } from '@angular/core';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import type { ComponentFixture} from '@angular/core/testing';
 import { TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
@@ -20,6 +20,7 @@ class MockViewportService {
 @Component({
   standalone: true,
   imports: [FocusScrollDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<input appFocusScroll [enableBottomPadding]="enableBottomPadding" [delayDropdownOnMobile]="delay" [suppressDropdownAfterSelection]="suppress">`
 })
 class HostComponent {

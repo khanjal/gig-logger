@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIcon } from '@angular/material/icon';
 
@@ -7,6 +7,7 @@ import { MatIcon } from '@angular/material/icon';
   standalone: true,
   imports: [CommonModule, MatIcon],
   templateUrl: './base-card.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './base-card.component.scss'
 })
 export class BaseCardComponent {

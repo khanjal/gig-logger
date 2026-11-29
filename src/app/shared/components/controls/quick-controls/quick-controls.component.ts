@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import type { MatSlideToggleChange } from '@angular/material/slide-toggle';
@@ -11,6 +11,7 @@ import { BaseRectButtonComponent } from '@components/base';
   standalone: true,
   imports: [CommonModule, MatIconModule, MatSlideToggleModule, BaseRectButtonComponent],
   templateUrl: './quick-controls.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './quick-controls.component.scss'
 })
 export class QuickControlsComponent {

@@ -1,10 +1,11 @@
-import { Component, HostListener, Input } from '@angular/core';
+import { Component, HostListener, Input, ChangeDetectionStrategy } from '@angular/core';
 import { BaseFabButtonComponent } from '@components/base';
 
 @Component({
   selector: 'app-back-to-top',
   standalone: true,
   imports: [BaseFabButtonComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <app-base-fab-button
       [icon]="'arrow_upward'"

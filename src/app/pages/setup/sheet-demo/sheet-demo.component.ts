@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, signal, inject } from '@angular/core';
+import { Component, EventEmitter, Output, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { BaseRectButtonComponent } from '@components/base/base-rect-button/base-rect-button.component';
@@ -20,6 +20,7 @@ import { firstValueFrom } from 'rxjs';
     BaseRectButtonComponent
 ],
   templateUrl: './sheet-demo.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './sheet-demo.component.scss'
 })
 

@@ -1,6 +1,6 @@
 // Angular imports
 import type { ElementRef, OnInit, OnDestroy} from '@angular/core';
-import { Component, ViewChild, signal, inject } from '@angular/core';
+import { Component, ViewChild, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 // RxJS imports
@@ -59,6 +59,7 @@ interface DataSyncConfig {
     templateUrl: './data-sync-modal.component.html',
     styleUrls: ['./data-sync-modal.component.scss'],
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NgClass, BaseRectButtonComponent]
 })
 export class DataSyncModalComponent implements OnInit, OnDestroy {

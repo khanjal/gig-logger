@@ -1,5 +1,5 @@
 import type { OnInit, OnDestroy} from '@angular/core';
-import { Component, signal, inject } from '@angular/core';
+import { Component, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 import { HeaderComponent } from './shared/header/header.component';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { BaseRectButtonComponent } from '@components/base/base-rect-button/base-rect-button.component';
@@ -12,6 +12,7 @@ import { filter } from 'rxjs/operators';
   standalone: true,
   imports: [HeaderComponent, MatProgressSpinner, BaseRectButtonComponent],
   templateUrl: './app.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent implements OnInit, OnDestroy {

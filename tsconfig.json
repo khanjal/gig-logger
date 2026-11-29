@@ -2,7 +2,6 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
-    "baseUrl": "./",
     "outDir": "./dist/out-tsc",
     "allowJs": true,
     "forceConsistentCasingInFileNames": true,
@@ -14,7 +13,6 @@
     "sourceMap": true,
     "declaration": true,
     "declarationMap": true,
-    "downlevelIteration": true,
     "experimentalDecorators": true,
     "moduleResolution": "bundler",
     "importHelpers": true,

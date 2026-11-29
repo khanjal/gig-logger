@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -11,6 +11,7 @@ import { BaseFabButtonComponent } from '@components/base';
   standalone: true,
   imports: [FormsModule, MatIconModule, MatTooltipModule, DurationFormatPipe, BaseFabButtonComponent],
   templateUrl: './diagnostic-item.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './diagnostic-item.component.scss'
 })
 export class DiagnosticItemComponent {

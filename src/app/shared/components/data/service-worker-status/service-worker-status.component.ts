@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import type { OnInit, OnDestroy} from '@angular/core';
-import { Component, signal, inject } from '@angular/core';
+import { Component, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 import { LoggerService } from '@services/logger.service';
 import { AppUpdateService } from '@services/app-update.service';
 import type { Subscription } from 'rxjs';
@@ -12,6 +12,7 @@ import type { IBeforeInstallPromptEvent } from '@interfaces/external/before-inst
   selector: 'app-service-worker-status',
   standalone: true,
   imports: [CommonModule, BaseRectButtonComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './service-worker-status.component.html',
 })
 export class ServiceWorkerStatusComponent implements OnInit, OnDestroy {
