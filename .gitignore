@@ -87,8 +87,11 @@ amplifytools.xcconfig
 /amplify/backend/function/GigRaptorService/src/GigRaptorService/deployment-package.zip
 /amplify/backend/function/GigRaptorService/src/deployment-package.zip
 
-# Claude Code local session files
-.claude/
+# Claude Code local session files. The skills under .claude/skills are the repo's own
+# conventions and are tracked on purpose, so the directory is globbed rather than
+# ignored whole - a negation inside `.claude/` alone would never be reached.
+.claude/*
+!.claude/skills/
 
 # Playwright E2E output
 /test-results/

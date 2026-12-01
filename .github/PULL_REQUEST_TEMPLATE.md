@@ -40,6 +40,18 @@ npm test -- --watch=false --browsers=ChromeHeadless
 - [ ] I used shared constants/interfaces instead of introducing magic strings or duplicate types
 - [ ] I preserved zoneless runtime assumptions (or documented exceptions) and ran `npm run check:zoneless-runtime`
 
+## Reviews
+
+Neither model review may be by the model that wrote the code; see `.claude/skills/pr-review`.
+Tick each box when it is done, and fill in the model and the commit it reviewed.
+
+Written by: ___ (the model that wrote the code; it decides which models review it)
+
+- [ ] **First review**, before the PR opened. Model: ___ · commit: ___ (and again at ___ if the code changed a lot after it)
+- [ ] **Copilot**, requested at open. Result: reviewed / quota exhausted / never registered
+- [ ] **Final review** of the finished PR, before merge. Model: ___ · commit: ___
+- [ ] Every finding fixed with a test, or written down above with why not
+
 ## Risk and rollback
 - Risk level: [ ] Low [ ] Medium [ ] High
 - Primary risk areas:
