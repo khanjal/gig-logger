@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: How a pull request in this repository (khanjal/gig-logger, a zoneless Angular PWA) gets reviewed before it merges — a model review before it opens and another of the finished PR before it merges, never by the model that wrote the code (usually Sonnet, then Fable); Copilot once at open if it is wired up here yet; all three comment surfaces; and the four CI workflows, including the zoneless runtime guard and the lint job that fails on things the test run never sees. Use this whenever opening a PR here, whenever about to merge one, and whenever asked to check, triage or review the open PRs — including from a cloud session, which has no local memory of any of this.
+description: How a pull request in this repository (khanjal/gig-logger, a zoneless Angular PWA) gets reviewed before it merges — a model review before it opens and another of the finished PR before it merges, never by the model that wrote the code (usually Sonnet, then Fable); Copilot once at open if it is wired up here yet; all three comment surfaces; and the CI workflows, including the zoneless runtime guard and the lint job that fails on things the test run never sees. Use this whenever opening a PR here, whenever about to merge one, and whenever asked to check, triage or review the open PRs — including from a cloud session, which has no local memory of any of this.
 ---
 
 # Reviewing a pull request before it merges
@@ -10,8 +10,8 @@ the finished PR just before merge. Neither review is ever by the model that wrot
 Opus wrote it, the usual case here, that is Sonnet then Fable; the table in step 1 has the rest.
 
 Green CI replaces neither of them. This is a PWA people use one-handed, offline, in a car, on a
-cheap tablet — and none of the four workflows exercises any of that. The test suite runs in
-headless Chrome on a fast Linux runner with a network. What breaks for a driver on an Amazon Fire
+cheap tablet — and none of the CI workflows exercises any of that. The unit and Playwright suites
+run in headless Chrome on a fast Linux runner with a network. What breaks for a driver on an Amazon Fire
 tablet mid-shift (issue #474) is exactly what a green build cannot see.
 
 ## The checklist in every PR description
@@ -152,10 +152,11 @@ two model reviews are what the PR merges on. A review that was requested and has
 neither: wait for it, and treat it as gone only an hour after the request. Do not wait for the
 allowance to reset. Say so on the PR, rather than calling it reviewed as if Copilot had done it.
 
-## 5. The four checks, and what each one actually proves
+## 5. The CI checks, and what each one actually proves
 
-All four run on every PR. They fail for different reasons, and passing one says nothing about
-another.
+Three workflows run on every PR: lint, test and build. Two more, `lambda-lint.yml` and
+`lambda-test.yml`, run only when the PR touches the Lambda. They fail for different reasons, and
+passing one says nothing about another.
 
 ```bash
 npm ci
@@ -168,12 +169,15 @@ npm run check:zoneless-runtime && npm run build           # build.yml, in that o
   `@typescript-eslint/consistent-type-imports` — an import used only as a type, which compiles and
   tests green and fails lint. Almost everything it reports is auto-fixable; run `npx ng lint --fix`
   before pushing rather than after CI says so.
-- **`test.yml` runs the whole Karma suite.** Report the actual pass count, not "tests pass" — and
+- **`test.yml` runs the whole Karma suite, then the Playwright e2e suite** (`npx tsc -p e2e`,
+  `npm run e2e`). Report the actual pass count, not "tests pass" — and
   read the skip count, because a skipped test is not a failure and a suite that quietly stopped
   running a describe block looks identical to a clean run.
 - **`build.yml` runs the zoneless runtime guard before the build.** The guard is the cheap
   structural check; it does not catch a component that simply fails to re-render.
-- **`lambda-lint.yml` and `lambda-test.yml`** cover the Lambda code under `scripts/`. A change
+- **`lambda-lint.yml` and `lambda-test.yml`** cover the .NET Lambda under
+  `amplify/backend/function/GigRaptorService/` (`dotnet format --verify-no-changes`, `dotnet build`,
+  `dotnet test` on `GigRaptorService.sln`) and run only for PRs that touch that folder. A change
   under `src/` does not touch them, and a change to the Lambda does not touch the frontend suite.
 
 If a run is happening in a container as root, Chrome needs `--no-sandbox`; add a custom launcher
@@ -185,7 +189,7 @@ for a change, read the Codecov comment rather than assuming the green tick cover
 
 ## 6. Last, on every PR: the final review of the finished PR
 
-When everything else is done — findings fixed, all four checks green, any manual verification done
+When everything else is done — findings fixed, every check that ran green, any manual verification done
 — run the final reviewer from step 1's table (`fable` when Opus wrote the code) as a sub-agent on
 the whole PR as it now stands (`origin/<base>...` the branch head, fetched), with the same brief
 as step 1. Tell it what the earlier reviews found and what became of each, so it spends its time
@@ -201,7 +205,8 @@ further final review unless it changes behaviour well beyond the finding.
   answered.
 - The final review in step 6 has run on the latest commit, or on one the later commits only fixed
   its findings in.
-- All four checks green on the latest commit, not an earlier one. A failure that is npm refusing a
+- Every check that ran is green on the latest commit, not an earlier one: lint, test and build
+  always, plus the two Lambda checks when the PR touches the Lambda. A failure that is npm refusing a
   download is infrastructure: re-run the failed job.
 - A UI change has been looked at on a narrow viewport, and the PR says so. The template asks for a
   screenshot or video; a PR that changes what the user sees and shows nothing is not finished.

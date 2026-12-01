@@ -50,7 +50,7 @@ Written by: ___ (the model that wrote the code; it decides which models review i
 - [ ] **First review**, before the PR opened. Model: ___ · commit: ___ (and again at ___ if the code changed a lot after it)
 - [ ] **Copilot**, requested at open. Result: reviewed / quota exhausted / never registered
 - [ ] **Final review** of the finished PR, before merge. Model: ___ · commit: ___
-- [ ] Every finding fixed with a test, or written down above with why not
+- [ ] Every finding fixed with a test, or written down in this description with why not
 
 ## Risk and rollback
 - Risk level: [ ] Low [ ] Medium [ ] High

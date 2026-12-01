@@ -92,6 +92,8 @@ amplifytools.xcconfig
 # ignored whole - a negation inside `.claude/` alone would never be reached.
 .claude/*
 !.claude/skills/
+.claude/skills/**/.env*
+.claude/skills/**/*.local.*
 
 # Playwright E2E output
 /test-results/
